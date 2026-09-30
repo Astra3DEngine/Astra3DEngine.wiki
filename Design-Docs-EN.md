@@ -708,48 +708,50 @@ Objects in each scene keep their existing structure unchanged:
 
 Add a scene selector at the top of the Hierarchy Panel:
 
+```text
+┌────────────────────────────────────┐
+│  ┌──────────────────────┐  ┌────┐  │   <- Scene dropdown + New button
+│  │ Main Scene     v     │  │New │  │
+│  └──────────────────────┘  └────┘  │
+│                                    │
+│ [*] Main Scene                     │
+│    |-- Player                      │
+│    |-- Enemies                     │
+│    `-- Directional Light           │
+│                                    │
+│ [+] Add Object                     │
+└────────────────────────────────────┘
 ```
-┌─────────────────────────────────┐
-│ ┌─────────────────────┐ ┌───┐   │
-│ │ Main Scene        ▼ │ │ + │   │  ← Scene dropdown + New button
-│ └─────────────────────┘ └───┘   │
-├─────────────────────────────────┤
-│ 📂 Main Scene          ⭐       │  ← Main scene marker (star)
-│ ├─ 🎲 Player                    │
-│ ├─ 🎲 Enemies                   │
-│ └─ 💡 Directional Light         │
-├─────────────────────────────────┤
-│ [+] Add Object                  │  ← Add Object button
-└─────────────────────────────────┘
-```
+
 
 ### 3.2 Scene Dropdown Menu Contents
 
 Clicking the scene dropdown shows:
 
+```text
+┌──────────────────────────┐
+│[*] Main Scene            │   <- Main scene (star)
+│   Level 1                │
+│   Level 2                │
+│   UI Scene               │
+│  ──────────────────      │   <- Separator
+│+ New Scene               │   <- Create new scene
+└──────────────────────────┘
 ```
-┌─────────────────────────────────┐
-│ ⭐ Main Scene                   │  ← Main scene (with star)
-│   Level 1                       │
-│   Level 2                       │
-│   UI Scene                      │
-│ ─────────────────────           │  ← Separator
-│ + New Scene                     │  ← Create new scene
-└─────────────────────────────────┘
-```
+
 
 ### 3.3 Scene Right-Click Menu
 
 Right-clicking a scene item shows:
 
-```
-┌─────────────────────────────────┐
-│ Rename                          │
-│ Duplicate                       │
-│ Set as Main Scene               │  ← Only shown for non-main scenes
-│ ─────────────────────           │
-│ Delete                          │  ← Main scene cannot be deleted
-└─────────────────────────────────┘
+```text
+┌──────────────────────────┐
+│Rename                    │
+│Duplicate                 │
+│Set as Main Scene         │   <- non-main scenes
+│  ──────────────────      │   <- Separator
+│Delete                    │   <- main cannot be deleted
+└──────────────────────────┘
 ```
 
 ---
@@ -4025,23 +4027,23 @@ interface VoxelGroup {
 
 ### 3.5 UI Layout
 
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│Toolbar: [Select] [Brush] [Eraser] [Move] [Rotate] [Scale] [Undo] [Redo]│
+├──────────────┬──────────────────────────────────────┬──────────────────┤
+│Layers        │3D Viewport                           │Properties        │
+│[*] Root      │     ┌────┐                           │Position:         │
+│  |-- Head    │     │ ## │   <- block model          │  X / Y / Z       │
+│  |   ###     │     │ ## │                           │Scale:            │
+│  `-- Body    │     └────┘                           │  X / Y / Z       │
+│              │                                      │                  │
+│              │                                      │Color: #ff0000    │
+│              │                                      │Group: Head       │
+├──────────────┬──────────────────────────────────────┬──────────────────┤
+│Palette: [#ff0000] [#00ff00] [#0000ff] ... [+ Custom]                   │
+└────────────────────────────────────────────────────────────────────────┘
 ```
-┌──────────────────────────────────────────────────────────┐
-│ Toolbar: [Select][Brush][Eraser][Move][Rotate][Scale] [Mirror] [Undo][Redo] │
-├────────────┬─────────────────────────────┬───────────────┤
-│ Layer Panel│      3D Viewport             │  Property Panel│
-│ ▼ Root     │                             │               │
-│  ├ Head    │     ┌────┐                  │  Position: x y z│
-│  │  ■■■   │     │■■■│ ← Block model     │  Scale: x y z  │
-│  │  ■■■   │     │■■■│                   │  Rotation: x y z│
-│  └          │     └────┘                  │  Color: #ff0000 │
-│  ├ Body    │                             │               │
-│  └          │                             │  Group: Head   │
-│             │                             │               │
-├────────────┴─────────────────────────────┴───────────────┤
-│ Palette: [#ff0000] [#00ff00] [#0000ff] [...] [+ Custom]  │
-└──────────────────────────────────────────────────────────┘
-```
+
 
 ### 3.6 Performance Safeguards
 
@@ -4256,33 +4258,29 @@ class SkeletonManager {
 
 ### 4.4 Timeline UI Design
 
+```text
+┌───────────────────────────────────────────────────────┐
+│[|<] [> Play] [|| Pause] [X Stop] [>|] 00:05 / 00:30   │
+│[v] idle_run  [+]  [Lock]                              │   <- selector + New + Lock
+│                                                       │
+├──────────────────┬────────────────────────────────────┤
+│                  │Track        0 5 10 15 20 25 30     │
+│v Character       │                                    │
+│  |-- Spine       │====o........o..........o.....      │
+│  |-- Head        │    o--------------------o          │
+│  |-- L_Arm       │    o----o                          │
+│  |-- R_Arm       │    o----o                          │
+│  |-- L_Leg       │  o----o       o                    │
+│  `-- R_Leg       │  o----o       o                    │
+│  |-- material    │     o--------------------------o   │
+│    `-- opacity   │                                    │
+│                  │<<<<<<<<<<< Playhead                │
+├──────────────────┴────────────────────────────────────┤
+│[v] loop   Speed: [1.0x]                               │
+└───────────────────────────────────────────────────────┘
 ```
-┌─────────────────────────────────────────────────────────┐
-│ Animation Editor                                         │
-│                                                         │
-│ [▼ idle_run ▾] [+] [🔓]                                  │ ← Animation selector + New + Lock
-│                                                         │
-│ ┌──────────────┬─────────────────────────────────────┐  │
-│ │ Bone/Prop Tree│  Timeline (Canvas)                  │  │
-│ │              │                                      │  │
-│ │ ▼ Character  │  0    5    10   15   20   25   30 frames│  │
-│ │  ├ Spine     │  │━━━━━●━━━━━━━━━━━━━●━━━━━━━━━━━━│  │
-│ │  ├ Head      │  │   ●──────────────────●          │  │
-│ │  ├ L_Arm     │  │   ●────●                          │  │
-│ │  ├ R_Arm     │  │   ●────●                          │  │
-│ │  ├ L_Leg     │  │ ●────●       ●                    │  │
-│ │  └ R_Leg     │  │ ●────●       ●                    │  │
-│ │              │                                      │  │
-│ │  ├ material  │  │                                    │  │
-│ │   └ opacity  │  │ ●──────────────────●              │  │
-│ │              │                                      │  │
-│ │              │  ━━━━━━━━━▶ Playhead                   │  │
-│ └──────────────┴─────────────────────────────────────┘  │
-│                                                         │
-│ [⏮] [▶ Play] [⏸ Pause] [⏹ Stop] [⏭]  00:05 / 00:30   │
-│ Speed: [1.0x    ]  Loop: [✓]                            │
-└─────────────────────────────────────────────────────────┘
-```
+
+
 
 **Interaction capabilities:**
 
@@ -4398,13 +4396,10 @@ Step 7: Play preview → fine-tune → save
 ```
 HOME (route: / )
 │
-├── /editor          → A3DE Editor (current main interface)
-│
-├── /voxel-editor   → Voxel Editor (new standalone interface)
-│
-├── /settings        → Settings Center
-│
-└── /resources       → Asset Library Manager (optional standalone page)
+├── /editor          -> A3DE Editor (current main interface)
+├── /voxel-editor    -> Voxel Editor (new standalone interface)
+├── /settings        -> Settings Center
+└── /resources       -> Asset Library Manager (optional standalone page)
 ```
 
 ### 5.2 Technical Implementation
