@@ -1,5 +1,7 @@
 # 组件模板使用文档
 
+**语言：** [中文](../wiki/Element-Template) | [English](../wiki/Element-Template-EN)
+
 > Astra 3D Engine 可复用元素与代码模式速查。新增组件时先查本文档：能复用全局宿主/服务/组件/Hook 的，不要手搓 `useState` + `useRef` + `useEffect`。
 
 ## 目录

@@ -1,5 +1,7 @@
 # Astra 3D Engine — 设计与策划文档
 
+**语言：** [中文](../wiki/Design-Docs) | [English](../wiki/Design-Docs-EN)
+
 > **本文件汇总 Astra 3D Engine（A3DE）的核心设计与策划内容**，由项目原 `design/` 目录下的 5 份设计文档整合而来。涵盖：**项目策划、多场景系统、项目格式、脚本系统、方块建模器与骨骼动画引擎**。
 
 ## 目录
@@ -107,34 +109,27 @@ Astra 3D Engine 是一个基于Web的3D游戏引擎编辑器，灵感来源于Un
 
 > **Home 工作台**（Phase 6+）：在编辑器上层增加统一入口，支持多工具界面切换（A3DE 编辑器、方块建模器、资源库等）。详见 [第五章 方块建模器与骨骼动画引擎](#第五章-方块建模器与骨骼动画引擎) 第二章。
 
+```mermaid
+graph TD
+    A["Hierarchy Panel"]
+    B["Inspector Panel"]
+    C["Animation Panel"]
+    EC["Engine Core (Three.js)"]
+    SM["Scene Manager"]
+    PE["Physics Engine"]
+    AM["Asset Manager"]
+    RT["Runtime (Pure Three.js, no editor deps)"]
+
+    A --> EC
+    B --> EC
+    C --> EC
+    EC --> SM
+    EC --> PE
+    EC --> AM
+    EC -. "exported as standalone web game" .-> RT
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Editor UI (React)                     │
-│  ┌─────────┐  ┌─────────┐  ┌─────────┐                  │
-│  │Hierarchy│  │Inspector│  │Animation│ ← 动画面板 [P8+] │
-│  │ Panel   │  │ Panel   │  │  Panel  │                  │
-│  └────┬────┘  └────┬────┘  └────┬────┘                  │
-│       └────────────┼────────────┘                        │
-│                    │                                      │
-│            ┌───────▼───────┐                              │
-│            │  Engine Core  │                              │
-│            │  (Three.js)   │                              │
-│            └───────┬───────┘                              │
-│                    │                                      │
-│        ┌───────────┼───────────┐                          │
-│        │           │           │                          │
-│   ┌────▼────┐ ┌────▼────┐ ┌────▼────┐                    │
-│   │ Scene   │ │ Physics │ │  Asset  │                    │
-│   │ Manager │ │ Engine  │ │ Manager │                    │
-│   └─────────┘ └─────────┘ └─────────┘                    │
-└─────────────────────────────────────────────────────────┘
-                         │
-                         ▼ 可导出为独立Web游戏
-┌─────────────────────────────────────────────────────────┐
-│                  Runtime (纯Three.js)                    │
-│              无编辑器依赖，可独立运行                      │
-└─────────────────────────────────────────────────────────┘
-```
+
+
 
 ### 类Unity的组件系统设计
 
@@ -183,14 +178,14 @@ interface Scene {
 - [ ] 组件添加/删除
 - [x] 变换控件（位置、旋转、缩放）
 - [x] 颜色选择器
-- [ ] 资源引用选择器等
+- [x] 资源引用选择器等
 
 ### 3. 视口 (Viewport)
 
 - [x] 透视模式
 - [x] 正交模式
 - [x] 相机控制（Orbit）
-- [ ] First Person/Walking
+- [x] First Person/Walking
 - [x] 变换工具（Gizmos）：移动、旋转、缩放
 - [x] 网格/轴心显示
 - [x] 场景拾取（Raycasting）
@@ -207,7 +202,7 @@ interface Scene {
 
 - [x] 可折叠面板组件（CollapsiblePanel）
 - [x] 面板横向折叠模式
-- [x] 面板竖向折叠模式（侧边栏全部折叠时）
+- [ ] 面板竖向折叠模式（侧边栏全部折叠时）
 - [x] 工具栏菜单快捷键（Alt+F/E/V/R）
 - [x] 语言子菜单展开功能
 - [x] 预制件列表滚动条显示
@@ -231,7 +226,7 @@ interface Scene {
   - [x] 新建文件夹
   - [x] 单选和多选模式
 - [x] SVG图标系统（替代EMOJI图标）
-- [ ] 场景文件序列化（JSON格式）
+- [x] 场景文件序列化（JSON格式）
 - [ ] 资源压缩和优化
 
 ### 6. 物理系统
@@ -251,9 +246,9 @@ interface Scene {
 
 ### 8. 构建发布
 
-- [ ] WebGL打包
+- [x] WebGL打包
 - [ ] 压缩优化（Terser、Draco）
-- [ ] 单文件/多文件输出
+- [x] 单文件/多文件输出
 - [ ] 加载画面定制
 - [x] 打包为桌面软件（Electron）
   - [x] `pnpm desktop` 命令启动桌面应用调试
@@ -264,20 +259,20 @@ interface Scene {
   - [x] Alt+点击 Logo 打开小游戏窗口
   - [x] 应用图标文件
   - [ ] 自动更新功能
-  - [x] 系统托盘图标
+  - [ ] 系统托盘图标
 
 ### 9. 插件系统
 
-- [x] 插件管理器（PluginManager）
-- [x] 插件 API（ctx 对象、钩子系统）
-- [x] 插件设置界面（PluginSettingsModal）
-- [x] 插件 manifest.json 配置文件
-- [x] 插件入口脚本（userscript）
-- [x] 插件 l10n 国际化支持
-- [x] 插件设置持久化（LocalStorage）
-- [x] 主题插件示例（modern-dark-theme）
-- [x] 插件启用/禁用功能
-- [x] 插件搜索过滤
+- [ ] 插件管理器（PluginManager）
+- [ ] 插件 API（ctx 对象、钩子系统）
+- [ ] 插件设置界面（PluginSettingsModal）
+- [ ] 插件 manifest.json 配置文件
+- [ ] 插件入口脚本（userscript）
+- [ ] 插件 l10n 国际化支持
+- [ ] 插件设置持久化（LocalStorage）
+- [ ] 主题插件示例（modern-dark-theme）
+- [ ] 插件启用/禁用功能
+- [ ] 插件搜索过滤
 - [ ] 插件市场/社区插件
 - [ ] 插件依赖管理
 
@@ -431,9 +426,9 @@ src/plugins/plugins/*/l10n/   # 插件自己的翻译
   - [x] 场景切换功能
   - [x] 项目格式升级（向后兼容）
   - [x] Undo/Redo 系统适配
-  - [ ] 场景设置面板（ambientLight、backgroundColor、fog 等）
+  - [x] 场景设置面板（ambientLight、backgroundColor、fog 等）
   - [ ] 场景导出为独立 .scene 文件
-  - [ ] 场景间资源共享（预制件、资源）
+  - [x] 场景间资源共享（预制件、资源）
   - [ ] 场景快速切换快捷键
   - [ ] 场景预览缩略图
 - [x] 预制件系统
@@ -446,8 +441,8 @@ src/plugins/plugins/*/l10n/   # 插件自己的翻译
 - [x] SVG图标系统
 - [x] Toast 弹窗系统
 - [x] 自定义 Dialog 系统（替换浏览器原生弹窗）
-- [x] 插件设置界面
-- [x] 插件系统 l10n 国际化
+- [ ] 插件设置界面
+- [ ] 插件系统 l10n 国际化
 - [x] OBJ 模型导入支持
 - [x] 模型贴图功能（Inspector + 拖拽）
 - [x] Cube 贴图应用到特定面
@@ -465,10 +460,10 @@ src/plugins/plugins/*/l10n/   # 插件自己的翻译
 - [x] 场景文件序列化（JSON格式，多场景支持）
 - [ ] 资源元数据系统（.meta 文件）
 - [ ] GUID 引用机制
-- [ ] 项目导出为 .astra 压缩包
-- [ ] 项目导入（解压 .astra）
+- [x] 项目导出为 .astra 压缩包
+- [x] 项目导入（解压 .astra）
 - [ ] 增量保存机制
-- [ ] 自动保存功能
+- [x] 自动保存功能
 - [ ] 自动备份功能
 
 **目标**：能够完整编辑一个简单场景
@@ -505,7 +500,7 @@ src/plugins/plugins/*/l10n/   # 插件自己的翻译
   - [x] 窗口控制按钮
   - [x] Logo 功能增强
   - [ ] 应用图标和自动更新
-- [x] 插件系统（核心功能已完成）
+- [ ] 插件系统（核心功能已完成）
 - [ ] 社区资源市场
 - [ ] 文档完善
 
@@ -715,7 +710,8 @@ const sceneObjects = currentScene?.objects || [];
 
 在层级面板（HierarchyPanel）顶部添加场景选择器：
 
-`┌─────────────────────────────────┐
+```
+┌─────────────────────────────────┐
 │ ┌─────────────────────┐ ┌───┐   │
 │ │ Main Scene        ▼ │ │ + │   │  ← 场景下拉 + 新建按钮
 │ └─────────────────────┘ └───┘   │
@@ -726,32 +722,37 @@ const sceneObjects = currentScene?.objects || [];
 │ └─ 💡 Directional Light         │
 ├─────────────────────────────────┤
 │ [+] Add Object                  │  ← 添加对象按钮
-└─────────────────────────────────┘`
+└─────────────────────────────────┘
+```
 
 ### 3.2 场景下拉菜单内容
 
 点击场景下拉菜单显示：
 
-`┌─────────────────────────────────┐
+```
+┌─────────────────────────────────┐
 │ ⭐ Main Scene                   │  ← 主场景（带星号）
 │   Level 1                       │
 │   Level 2                       │
 │   UI Scene                      │
 │ ─────────────────────           │  ← 分隔线
 │ + New Scene                     │  ← 新建场景
-└─────────────────────────────────┘`
+└─────────────────────────────────┘
+```
 
 ### 3.3 场景右键菜单
 
 右键点击场景项显示：
 
-`┌─────────────────────────────────┐
+```
+┌─────────────────────────────────┐
 │ Rename                          │
 │ Duplicate                       │
 │ Set as Main Scene               │  ← 仅非主场景显示
 │ ─────────────────────           │
 │ Delete                          │  ← 主场景不可删除
-└─────────────────────────────────┘`
+└─────────────────────────────────┘
+```
 
 ---
 
@@ -954,7 +955,8 @@ const handleInstantiatePrefab = useCallback(
 
 ### 6.1 项目文件夹结构
 
-`MyProject/
+```
+MyProject/
 ├── project.json              # 项目元数据（包含 mainScene 字段）
 ├── scenes/                   # 场景文件目录
 │   ├── main.scene           # 主场景
@@ -966,6 +968,7 @@ const handleInstantiatePrefab = useCallback(
 │   ├── textures/
 │   └── prefabs/
 └── settings.json             # 编辑器设置`
+```
 
 ### 6.2 project.json 更新
 
@@ -2030,25 +2033,19 @@ class AssetImporter {
 
 ## 4.1 分层架构设计
 
+```mermaid
+graph TD
+    L1["Level 1: Preset Components (zero-code drag &amp; drop)"]
+    L2["Level 2: Block Programming (visual, simple)"]
+    L3["Level 3: Simplified Scripts (GDScript-like)"]
+    L4["Level 4: JavaScript (full, professional)"]
+
+    L1 --> L2
+    L2 --> L3
+    L3 --> L4
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Level 1: 预设组件                      │
-│         拖拽即用，配置参数（零代码）                        │
-│   [移动] [跳跃] [旋转] [碰撞检测] [播放音效] ...           │
-├─────────────────────────────────────────────────────────┤
-│                    Level 2: 积木编程                      │
-│         可视化逻辑连接（简单逻辑）                          │
-│   [当按键按下] → [播放动画] → [移动到位置]                 │
-├─────────────────────────────────────────────────────────┤
-│                    Level 3: 简化脚本                      │
-│         类似 GDScript 的轻量脚本（高级逻辑）               │
-│   func _update(): move_forward(speed)                   │
-├─────────────────────────────────────────────────────────┤
-│                    Level 4: JavaScript                   │
-│         完整 JS 能力（专业开发者）                         │
-│   class Player extends GameObject { ... }               │
-└─────────────────────────────────────────────────────────┘
-```
+
+
 
 ---
 
@@ -3846,35 +3843,29 @@ Astra3DEngine（以下简称 **A3DE**）将从当前的 3D 场景编辑器，扩
 
 ## 5.2 整体架构
 
+```mermaid
+graph TD
+    HOME["HOME Workbench"]
+    A3DE["A3DE Editor (scene editing + animation engine)"]
+    VOX["Voxel Editor (model creation)"]
+    RECENT["Recent Projects List"]
+    RES["Personal Asset Library (global)"]
+    MODELS["Models (.glb / .avox)"]
+    MATS["Materials"]
+    TEX["Textures"]
+    ANIM["Animations (.anim)"]
+
+    HOME --> RECENT
+    HOME --> A3DE
+    HOME --> VOX
+    HOME --> RES
+    RES --> MODELS
+    RES --> MATS
+    RES --> TEX
+    RES --> ANIM
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                      HOME (工作台)                            │
-│                                                             │
-│  ┌──────────────────┐  ┌────────────────────────────────┐   │
-│  │                  │  │                                │   │
-│  │   最近项目列表    │  │   [ A3DE 编辑器 ]              │   │
-│  │                  │  │   场景编辑 + 骨骼动画引擎        │   │
-│  │   · Project_A    │  │                                │   │
-│  │   · Project_B    │  │   [ 方块建模器 ]               │   │
-│  │                  │  │   独立界面 · 模型创建           │   │
-│  │   ──────────     │  │                                │   │
-│  │   快捷入口        │  │                                │   │
-│  │   ▸ 新建项目      │  │                                │   │
-│  │   ▸ 打开项目      │  │                                │   │
-│  │                  │  │                                │   │
-│  └──────────────────┘  └────────────────────────────────┘   │
-│                                                             │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │              个人资源库 (全局共享)                       │  │
-│  │                                                        │  │
-│  │  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐        │  │
-│  │  │ 模型    │ │ 材质   │ │ 贴图   │ │ 动画   │ ...     │  │
-│  │  │ .glb   │ │        │ │        │ │ .anim  │        │  │
-│  │  │ .avox  │ │        │ │        │ │        │        │  │
-│  │  └────────┘ └────────┘ └────────┘ └────────┘        │  │
-│  └───────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-```
+
+
 
 ### 架构原则
 
@@ -3887,20 +3878,19 @@ Astra3DEngine（以下简称 **A3DE**）将从当前的 3D 场景编辑器，扩
 
 ### 数据流向
 
+```mermaid
+sequenceDiagram
+    participant V as "Voxel Editor (standalone)"
+    participant A as "Global Asset Library"
+    participant E as "A3DE Editor (built-in)"
+
+    V->>A: Create model character.glb
+    A->>E: character.glb
+    Note over E: Drag into scene, bind bones / create skeleton, edit keyframe animation
+    E->>A: animation.anim (optional export)
 ```
-方块建模器 (独立界面)          全局资源库                A3DE 编辑器 (内置)
-       │                          │                         │
-       │  创建模型 character.glb   │                         │
-       ├────────────────────────▶  │                         │
-       │                          │  character.glb           │
-       │                          ├────────────────────────▶ │
-       │                          │                         │ 拖入场景
-       │                          │                         │ 绑定骨骼 / 创建骨骼
-       │                          │                         │ 编辑关键帧动画
-       │                          │ ◀─────────────────────────┤
-       │                          │  animation.anim (可选导出)│
-       │                          │                         │
-```
+
+
 
 ---
 
@@ -4092,59 +4082,46 @@ interface VoxelGroup {
 
 ### 4.2 架构设计（基于 Astral3D 蓝本改进）
 
+```mermaid
+graph TD
+    subgraph A3DE["A3DE Editor"]
+        HI["Hierarchy Panel"]
+        INSP["Inspector Panel"]
+        ASSET["Asset Panel"]
+        ANIM["Animation Panel"]
+        VIEW["3D Viewport (scene objects + real-time preview)"]
+    end
+
+    subgraph UI_Layer["Animation Engine: UI Layer (React)"]
+        AP["AnimationPanel (main container)"]
+        AT["AnimationToolbar (playback)"]
+        TL["AnimationTimeline (editor)"]
+        TT["TrackTree (bones / properties)"]
+        AL["AnimationList (clip selector)"]
+        SE["SkeletonEditor (bone hierarchy)"]
+        KB["KeyframeButton (shortcut)"]
+    end
+
+    subgraph State_Layer["State Layer (Zustand / Context)"]
+        ST["animationStore (list / current / trackTree)"]
+        ST1["currentTime / duration / timeScale"]
+        ST2["play() / pause() / stop() / addKeyframe()"]
+        ST3["skeleton bones tree"]
+    end
+
+    subgraph Core_Layer["Core Layer"]
+        AM1["AnimationManager"]
+        AM2["KeyframeTrackFactory()"]
+        TC["TimelineController (Canvas render, keyframe CRUD, drag &amp; snap, playhead sync)"]
+        SM["SkeletonManager (CRUD, auto bones from Group, SkinnedMesh binding)"]
+    end
+
+    A3DE --> UI_Layer
+    UI_Layer --> State_Layer
+    State_Layer --> Core_Layer
 ```
-┌──────────────────────────────────────────────────────────┐
-│                    A3DE 主编辑器                           │
-│                                                          │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────────┐  │
-│  │ 层级面板  │ │ 属性面板  │ │ 资源面板  │ │ 动画面板    │  │ ← 在此
-│  │          │ │          │ │          │ │            │  │
-│  └──────────┘ └──────────┘ └──────────┘ └────────────┘  │
-│                                                          │
-│  ┌────────────────────────────────────────────────────┐  │
-│  │                    3D 视口                            │  │
-│  │        场景对象 + 实时动画预览                        │  │
-│  └────────────────────────────────────────────────────┘  │
-│                                                          │
-│  ════════════════════════════════════════════════════    │
-│                  动画引擎 (三层架构)                       │
-│                                                          │
-│  ┌───────────────────────────────────────────────────┐   │
-│  │  UI 层 (React 组件)                                 │   │
-│  │  ├── AnimationPanel      → 动画面板主容器            │   │
-│  │  ├── AnimationToolbar    → 播放控制栏               │   │
-│  │  ├── AnimationTimeline   → 时间轴编辑器              │   │
-│  │  ├── TrackTree           → 左侧轨道树 (骨骼/属性)     │   │
-│  │  ├── AnimationList       → 动画片段选择器             │   │
-│  │  ├── SkeletonEditor      → 骨骼层级编辑器             │   │
-│  │  └── KeyframeButton      → 关键帧快捷按钮组件         │   │
-│  ├───────────────────────────────────────────────────┤   │
-│  │  状态层 (Zustand / Context Store)                    │   │
-│  │  └── animationStore                              │   │
-│  │      · list / current / trackTree                  │   │
-│  │      · currentTime / duration / timeScale          │   │
-│  │      · play() / pause() / stop() / addKeyframe()   │   │
-│  │      · skeleton Bones 树                           │   │
-│  ├───────────────────────────────────────────────────┤   │
-│  │  引擎层 (Core)                                       │   │
-│  │  ├── AnimationManager                               │   │
-│  │  │   · mixerMap: Map<uuid, AnimationMixer>          │   │
-│  │  │   · actionMap: Map<uuid, AnimationAction>        │   │
-│  │  │   · createEmptyAnimation()                       │   │
-│  │  │   · reClipAction()                               │   │
-│  │  │   └── KeyframeTrackFactory()                     │   │
-│  │  ├── TimelineController                             │   │
-│  │  │   · Canvas 时间轴渲染                             │   │
-│  │  │   · 关键帧 CRUD                                  │   │
-│  │  │   · 拖拽 & 吸附                                  │   │
-│  │  │   · 播放头同步                                   │   │
-│  │  └── SkeletonManager                                │   │
-│  │      · 骨骼创建/删除/层级管理                        │   │
-│  │      · 从 Group 自动生成骨骼                         │   │
-│  │      · SkinnedMesh 绑定                             │   │
-│  └───────────────────────────────────────────────────┘   │
-└──────────────────────────────────────────────────────────┘
-```
+
+
 
 ### 4.3 核心模块详解
 
