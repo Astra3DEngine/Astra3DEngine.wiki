@@ -111,14 +111,14 @@ Astra 3D Engine 是一个基于Web的3D游戏引擎编辑器，灵感来源于Un
 
 ```mermaid
 graph TD
-    A["Hierarchy Panel"]
-    B["Inspector Panel"]
-    C["Animation Panel"]
-    EC["Engine Core (Three.js)"]
-    SM["Scene Manager"]
-    PE["Physics Engine"]
-    AM["Asset Manager"]
-    RT["Runtime (Pure Three.js, no editor deps)"]
+    A["层级面板"]
+    B["属性面板"]
+    C["动画面板"]
+    EC["引擎核心 (Three.js)"]
+    SM["场景管理器"]
+    PE["物理引擎"]
+    AM["资源管理器"]
+    RT["运行时（纯 Three.js，无编辑器依赖）"]
 
     A --> EC
     B --> EC
@@ -126,7 +126,7 @@ graph TD
     EC --> SM
     EC --> PE
     EC --> AM
-    EC -. "exported as standalone web game" .-> RT
+    EC -. "导出为独立网页游戏" .-> RT
 ```
 
 
@@ -2038,10 +2038,10 @@ class AssetImporter {
 
 ```mermaid
 graph TD
-    L1["Level 1: Preset Components (zero-code drag &amp; drop)"]
-    L2["Level 2: Block Programming (visual, simple)"]
-    L3["Level 3: Simplified Scripts (GDScript-like)"]
-    L4["Level 4: JavaScript (full, professional)"]
+    L1["第 1 层：预设组件（零代码拖放）"]
+    L2["第 2 层：积木编程（可视化、简单）"]
+    L3["第 3 层：简化脚本（类 GDScript）"]
+    L4["第 4 层：JavaScript（完整、专业）"]
 
     L1 --> L2
     L2 --> L3
@@ -3848,15 +3848,15 @@ Astra3DEngine（以下简称 **A3DE**）将从当前的 3D 场景编辑器，扩
 
 ```mermaid
 graph TD
-    HOME["HOME Workbench"]
-    A3DE["A3DE Editor (scene editing + animation engine)"]
-    VOX["Voxel Editor (model creation)"]
-    RECENT["Recent Projects List"]
-    RES["Personal Asset Library (global)"]
-    MODELS["Models (.glb / .avox)"]
-    MATS["Materials"]
-    TEX["Textures"]
-    ANIM["Animations (.anim)"]
+    HOME["HOME 工作台"]
+    A3DE["A3DE 编辑器（场景编辑 + 动画引擎）"]
+    VOX["方块建模器（模型创建）"]
+    RECENT["最近项目列表"]
+    RES["个人资源库（全局）"]
+    MODELS["模型（.glb / .avox）"]
+    MATS["材质"]
+    TEX["纹理"]
+    ANIM["动画（.anim）"]
 
     HOME --> RECENT
     HOME --> A3DE
@@ -3883,14 +3883,14 @@ graph TD
 
 ```mermaid
 sequenceDiagram
-    participant V as "Voxel Editor (standalone)"
-    participant A as "Global Asset Library"
-    participant E as "A3DE Editor (built-in)"
+    participant V as "方块建模器（独立）"
+    participant A as "全局资源库"
+    participant E as "A3DE 编辑器（内置）"
 
-    V->>A: Create model character.glb
+    V->>A: 创建模型 character.glb
     A->>E: character.glb
-    Note over E: Drag into scene, bind bones / create skeleton, edit keyframe animation
-    E->>A: animation.anim (optional export)
+    Note over E: 拖入场景、绑定骨骼/创建骨架、编辑关键帧动画
+    E->>A: animation.anim（可选导出）
 ```
 
 
@@ -4092,36 +4092,36 @@ interface VoxelGroup {
 
 ```mermaid
 graph TD
-    subgraph A3DE["A3DE Editor"]
-        HI["Hierarchy Panel"]
-        INSP["Inspector Panel"]
-        ASSET["Asset Panel"]
-        ANIM["Animation Panel"]
-        VIEW["3D Viewport (scene objects + real-time preview)"]
+    subgraph A3DE["A3DE 编辑器"]
+        HI["层级面板"]
+        INSP["属性面板"]
+        ASSET["资源面板"]
+        ANIM["动画面板"]
+        VIEW["3D 视口（场景对象 + 实时预览）"]
     end
 
-    subgraph UI_Layer["Animation Engine: UI Layer (React)"]
-        AP["AnimationPanel (main container)"]
-        AT["AnimationToolbar (playback)"]
-        TL["AnimationTimeline (editor)"]
-        TT["TrackTree (bones / properties)"]
-        AL["AnimationList (clip selector)"]
-        SE["SkeletonEditor (bone hierarchy)"]
-        KB["KeyframeButton (shortcut)"]
+    subgraph UI_Layer["动画引擎：UI 层（React）"]
+        AP["AnimationPanel（主容器）"]
+        AT["AnimationToolbar（播放控制）"]
+        TL["AnimationTimeline（编辑器）"]
+        TT["TrackTree（骨骼 / 属性）"]
+        AL["AnimationList（片段选择器）"]
+        SE["SkeletonEditor（骨骼层级）"]
+        KB["KeyframeButton（快捷键）"]
     end
 
-    subgraph State_Layer["State Layer (Zustand / Context)"]
-        ST["animationStore (list / current / trackTree)"]
+    subgraph State_Layer["状态层（Zustand / Context）"]
+        ST["animationStore（列表 / 当前 / 轨道树）"]
         ST1["currentTime / duration / timeScale"]
         ST2["play() / pause() / stop() / addKeyframe()"]
-        ST3["skeleton bones tree"]
+        ST3["骨骼层次树"]
     end
 
-    subgraph Core_Layer["Core Layer"]
+    subgraph Core_Layer["核心层"]
         AM1["AnimationManager"]
         AM2["KeyframeTrackFactory()"]
-        TC["TimelineController (Canvas render, keyframe CRUD, drag &amp; snap, playhead sync)"]
-        SM["SkeletonManager (CRUD, auto bones from Group, SkinnedMesh binding)"]
+        TC["TimelineController（Canvas 渲染、关键帧增删改查、拖拽与吸附、播放头同步）"]
+        SM["SkeletonManager（增删改查、从 Group 自动生成骨骼、SkinnedMesh 绑定）"]
     end
 
     A3DE --> UI_Layer
